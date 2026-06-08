@@ -1,0 +1,67 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Plataforma IA Educativa</title>
+    
+    <script src="https://cdn.tailwindcss.com"></script>
+    
+    <style>
+        /* CLASE CSS: Efecto de iluminación y elevación suave para los botones al pasar el mouse */
+        .btn-glow:hover {
+            box-shadow: 0 0 15px rgba(6, 182, 212, 0.7);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
+        }
+
+        /* ANIMACIÓN DE INTERFAZ: Define un bucle continuo de movimiento vertical y brillo */
+        @keyframes holo-float {
+            0%, 100% { 
+                transform: translateY(0px) scale(1); 
+                filter: brightness(1); 
+            }
+            50% { 
+                transform: translateY(-6px) scale(1.05); /* Se eleva 6 píxeles y crece un 5% */
+                filter: brightness(1.3); /* Se vuelve un 30% más brillante imitando un holograma vibrante */
+            }
+        }
+
+        /* CLASE DE ANIMACIÓN: Aplica el efecto de flotación de forma infinita y suavizada */
+        .anim-holo {
+            animation: holo-float 3s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="bg-slate-900 text-slate-100 flex flex-col min-h-screen font-sans">
+
+   <nav class="bg-slate-950 border-b border-cyan-500/20 px-6 py-4 sticky top-0 z-50">
+        <div class="max-w-7xl mx-auto flex justify-between items-center">
+            
+            <a href="{% url 'landing' %}" class="text-xl font-bold tracking-wider text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-purple-500">
+                CORE_IA
+            </a>
+            
+            <div class="flex items-center space-x-4">
+                <a href="{% url 'landing' %}" class="text-sm text-slate-300 hover:text-cyan-400 transition">Inicio</a>
+                
+                {% if user.is_authenticated %}
+                    <a href="{% url 'logout' %}" class="bg-red-500/20 border border-red-500 text-red-300 text-xs px-3 py-1.5 rounded hover:bg-red-500 hover:text-white transition">Cerrar Sesión</a>
+                {% else %}
+                    <a href="{% url 'login' %}" class="bg-gradient-to-r from-cyan-500 to-blue-600 text-white text-sm px-4 py-2 rounded-lg btn-glow font-medium">Ingresar</a>
+                {% endif %}
+            </div>
+        </div>
+    </nav>
+
+    <main class="flex-grow">
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="bg-slate-950 border-t border-slate-800 py-6 text-center text-sm text-slate-500">
+        <p>&copy; 2026 Proyecto Educativo Full Stack - Inteligencia Artificial & Redes Neuronales</p>
+    </footer>
+
+</body>
+</html>

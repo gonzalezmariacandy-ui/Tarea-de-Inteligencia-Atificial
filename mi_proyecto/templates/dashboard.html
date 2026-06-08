@@ -1,0 +1,61 @@
+{% extends 'base.html' %}
+
+{% block content %}
+<div class="max-w-6xl mx-auto px-6 py-12">
+    
+    <div class="border-b border-slate-800 pb-6 mb-10">
+        <h1 class="text-3xl font-extrabold text-white">Panel Científico de Inteligencia Artificial</h1>
+        <p class="text-xs text-slate-400 mt-2">Usuario autenticado: <span class="text-cyan-400 font-mono">{{ user.username }}</span></p>
+    </div>
+
+    <section class="mb-12">
+        <h2 class="text-xl font-bold text-white mb-6"><span class="text-cyan-400">01.</span> Definición de IA por Autores</h2>
+        <div class="grid md:grid-cols-3 gap-6">
+            
+            <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 shadow-lg">
+                <p class="text-slate-300 italic text-sm mb-4">"Es la ciencia e ingeniería de hacer máquinas inteligentes, especialmente programas de cómputo inteligentes."</p>
+                <h4 class="text-white font-bold text-sm">John McCarthy (1956)</h4>
+            </div>
+            
+            <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 shadow-lg">
+                <p class="text-slate-300 italic text-sm mb-4">"El estudio de las facultades mentales mediante el uso de modelos computacionales complejos."</p>
+                <h4 class="text-white font-bold text-sm">Eugene Charniak (1985)</h4>
+            </div>
+            
+            <div class="bg-slate-950 p-6 rounded-xl border border-slate-800 shadow-lg">
+                <p class="text-slate-300 italic text-sm mb-4">"Sistemas que actúan racionalmente para alcanzar el mejor resultado o el mejor resultado esperado ante la incertidumbre."</p>
+                <h4 class="text-white font-bold text-sm">Russell & Norvig (2009)</h4>
+            </div>
+        </div>
+    </section>
+
+    <section class="grid md:grid-cols-3 gap-8 items-start">
+        
+        <div>
+            <h2 class="text-xl font-bold text-white"><span class="text-purple-400">02.</span> Redes Neuronales Artificiales</h2>
+            <p class="text-sm text-slate-400 mt-2 leading-relaxed">
+                Son modelos matemáticos computacionales inspirados en la interconexión de las neuronas biológicas del cerebro humano, diseñados en capas para aprender características de los datos de forma automatizada.
+            </p>
+        </div>
+
+        <div class="md:col-span-2 space-y-4">
+            <h3 class="text-sm font-semibold uppercase text-slate-400 tracking-wider">Clasificación y Tipos de Redes</h3>
+            
+            {% for red in redes %}
+            <div class="bg-slate-950/60 backdrop-blur-md p-5 rounded-xl border border-slate-800/80 flex gap-5 items-center hover:border-slate-700 transition duration-300">
+                
+                <div class="anim-holo flex-shrink-0 flex items-center justify-center w-12 h-12 rounded-xl bg-gradient-to-b {{ red.color }} border border-white/10 shadow-lg">
+                    
+                    {{ red.svg|safe }}
+                </div>
+
+                <div>
+                    <h4 class="text-white font-bold text-base tracking-wide mb-0.5">{{ red.nombre }}</h4>
+                    <p class="text-xs text-slate-400 leading-relaxed">{{ red.uso }}</p>
+                </div>
+            </div>
+            {% endfor %}
+        </div>
+    </section>
+</div>
+{% endblock %}
